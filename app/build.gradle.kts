@@ -14,7 +14,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 
@@ -29,23 +29,16 @@ android {
                 enableV4Signing = true
             }
 
-            create("play") {
-                storeFile = rootProject.file(keystoreProperties["storeFile"]!!)
-                storePassword = keystoreProperties["storePassword"] as String
-                keyAlias = keystoreProperties["uploadKeyAlias"] as String
-                keyPassword = keystoreProperties["uploadKeyPassword"] as String
-            }
         }
     }
 
     compileSdk = 37
     buildToolsVersion = "37.0.0"
-    ndkVersion = "30.0.16248370"
 
     namespace = "app.grapheneos.camera"
 
     defaultConfig {
-        applicationId = "app.grapheneos.camera"
+        applicationId = "org.unknownos.camera"
         minSdk = 29
         targetSdk = 37
         versionCode = 95
@@ -62,22 +55,15 @@ android {
             if (useKeystoreProperties) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            resValue("string", "app_name", "Camera")
+            resValue("string", "app_name", "U Cam")
         }
 
         getByName("debug") {
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "Camera d")
+            resValue("string", "app_name", "U Cam d")
             // isDebuggable = false
         }
 
-        create("play") {
-            initWith(getByName("release"))
-            applicationIdSuffix = ".play"
-            if (useKeystoreProperties) {
-                signingConfig = signingConfigs.getByName("play")
-            }
-        }
     }
 
     buildFeatures {
